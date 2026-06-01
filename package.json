@@ -1,0 +1,15 @@
+{
+  "name": "blue-lily-listing-launch-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blue Lily Properties listing marketing workflow tool for Netlify deployment.",
+  "scripts": {
+    "dev": "netlify dev",
+    "serve": "npx serve public",
+    "check": "node --check public/assets/app.js && node --check netlify/functions/generate-plan.mjs"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.0.0",
+    "serve": "^14.2.4"
+  }
+}

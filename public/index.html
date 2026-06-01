@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b38">
+  <title>Blue Lily Listing Launch Studio</title>
+  <meta name="description" content="A verified listing marketing workflow for South African residential property practitioners.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <img src="assets/logo.svg" alt="Blue Lily Properties" class="logo">
+      <div class="app-title">
+        <span class="eyebrow">FROM LISTING TO LAUNCH</span>
+        <h1>Listing Launch Studio</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="save-pill" id="saveStatus">Saved locally</span>
+      <button class="btn btn-ghost" id="exportBackupBtn">Export backup</button>
+      <label class="btn btn-ghost file-button">Import backup<input type="file" id="importBackupInput" accept="application/json"></label>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Workflow navigation">
+      <div class="listing-marker">
+        <span class="label">CURRENT LISTING</span>
+        <strong id="sidebarListingName">New listing project</strong>
+        <span id="sidebarLocation">Complete your source pack</span>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view-target="dashboard"><span>01</span> Dashboard</button>
+        <button class="nav-item" data-view-target="intake"><span>02</span> Source Pack</button>
+        <button class="nav-item" data-view-target="verification"><span>03</span> Verification</button>
+        <button class="nav-item" data-view-target="prompt"><span>04</span> Prompt Studio</button>
+        <button class="nav-item" data-view-target="launch"><span>05</span> Launch Plan</button>
+        <button class="nav-item" data-view-target="report"><span>06</span> Leads & Report</button>
+        <button class="nav-item" data-view-target="sources"><span>07</span> Sources</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p><strong>Internal workflow tool</strong></p>
+        <p>Do not capture identity documents, banking details, signatures or unnecessary personal data.</p>
+        <button class="text-button" id="resetProjectBtn">Reset project data</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="view active" data-view="dashboard">
+        <div class="hero">
+          <div>
+            <span class="eyebrow blue">SOUTH AFRICAN RESIDENTIAL PROPERTY PRACTITIONER EDITION</span>
+            <h2>Describe less. Position better. Verify everything.</h2>
+            <p>Turn a mandate into a structured launch campaign, with fact control, prompt generation, launch tracking and seller reporting in one working tool.</p>
+            <div class="button-row">
+              <button class="btn btn-primary" data-go="intake">Start source pack</button>
+              <a class="btn btn-secondary" href="resources/Blue_Lily_SA_Listing_Marketing_Prompt_System_Clean_Arial.docx" download>Download operating manual</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <span class="panel-label">PROJECT READINESS</span>
+            <div class="progress-ring" id="progressRing"><strong id="progressPercentage">0%</strong><span>complete</span></div>
+            <p id="progressMessage">Start by completing the verified listing fact pack.</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Source pack</span><strong id="statFacts">0 / 12</strong><small>key fact fields completed</small></article>
+          <article class="stat-card"><span>Verification</span><strong id="statChecks">0 / 9</strong><small>publication checks cleared</small></article>
+          <article class="stat-card"><span>Launch plan</span><strong id="statTasks">0 / 10</strong><small>campaign actions complete</small></article>
+          <article class="stat-card"><span>Enquiries</span><strong id="statLeads">0</strong><small>lead records captured</small></article>
+        </div>
+        <div class="content-grid dashboard-grid">
+          <article class="card">
+            <div class="card-head"><h3>The five-stage operating system</h3></div>
+            <ol class="stage-list">
+              <li><b>Discover</b><span>Capture facts, documents, media and restrictions.</span></li>
+              <li><b>Position</b><span>Generate a needs-based marketing angle.</span></li>
+              <li><b>Create</b><span>Build portal, social and conversion assets.</span></li>
+              <li><b>Execute</b><span>Track the 14-day launch and farming activity.</span></li>
+              <li><b>Improve</b><span>Report market response and adjust.</span></li>
+            </ol>
+          </article>
+          <article class="card warning-card">
+            <div class="card-head"><h3>Pre-publication rule</h3></div>
+            <p>Property facts, monthly costs, location references, marketing claims, calls to action and compliance requirements must be checked and approved before publication.</p>
+            <button class="btn btn-secondary full" data-go="verification">Open verification dashboard</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="intake">
+        <div class="section-header">
+          <div><span class="eyebrow blue">02 | SOURCE PACK</span><h2>Listing fact pack</h2><p>The address is the starting point, not the complete brief. Capture only information approved for marketing use.</p></div>
+        </div>
+        <form id="listingForm" class="form-layout" autocomplete="off">
+          <article class="card form-card">
+            <h3>Property identification</h3>
+            <div class="field-grid">
+              <label>Project / listing reference<input data-field="listingRef" type="text" placeholder="Internal reference"></label>
+              <label>Property address<input data-field="address" type="text" placeholder="Street address"></label>
+              <label>Estate / complex / suburb<input data-field="suburb" type="text" placeholder="Estate, complex or suburb"></label>
+              <label>Town or city<input data-field="city" type="text" placeholder="e.g. Pretoria"></label>
+              <label>Province<select data-field="province"><option value="">Select province</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option></select></label>
+              <label>Property type and title<input data-field="titleType" type="text" placeholder="e.g. freestanding, full title"></label>
+            </div>
+          </article>
+          <article class="card form-card">
+            <h3>Mandate and price</h3>
+            <div class="field-grid">
+              <label>Mandate type<input data-field="mandateType" type="text" placeholder="e.g. sole mandate"></label>
+              <label>Asking price (R)<input data-field="price" type="number" min="0" step="1000" placeholder="0"></label>
+              <label>Launch date<input data-field="launchDate" type="date"></label>
+              <label>Primary marketing objective<select data-field="objective"><option value="">Select objective</option><option>Buyer enquiries</option><option>Show-day attendance</option><option>Premium positioning</option><option>Database growth</option></select></label>
+            </div>
+          </article>
+          <article class="card form-card span-2">
+            <h3>Core specifications and verified features</h3>
+            <div class="field-grid four">
+              <label>Bedrooms<input data-field="bedrooms" type="number" min="0"></label>
+              <label>Bathrooms<input data-field="bathrooms" type="number" min="0" step="0.5"></label>
+              <label>Parking<input data-field="parking" type="text" placeholder="e.g. double garage"></label>
+              <label>Erf size<input data-field="erfSize" type="text" placeholder="m² and source"></label>
+              <label>Floor area<input data-field="floorArea" type="text" placeholder="m² and source"></label>
+            </div>
+            <label>Verified standout features<textarea data-field="features" rows="4" placeholder="Only seller/document-confirmed features: pool, inverter, borehole, private garden, views, staff suite..."></textarea></label>
+          </article>
+          <article class="card form-card">
+            <h3>Monthly costs</h3>
+            <div class="field-grid">
+              <label>Rates and taxes<input data-field="rates" type="text" placeholder="R amount or unknown"></label>
+              <label>Rates source<input data-field="ratesSource" type="text" placeholder="Source and date"></label>
+              <label>Levy / HOA / body corporate<input data-field="levy" type="text" placeholder="R amount or unknown"></label>
+              <label>Levy source<input data-field="levySource" type="text" placeholder="Source and date"></label>
+            </div>
+          </article>
+          <article class="card form-card">
+            <h3>Documents and media received</h3>
+            <fieldset class="checks"><legend>Documents</legend>
+              <label><input type="checkbox" data-array="documents" value="Mandatory disclosure"> Mandatory disclosure</label>
+              <label><input type="checkbox" data-array="documents" value="Plans"> Plans</label>
+              <label><input type="checkbox" data-array="documents" value="Levy statement"> Levy statement</label>
+              <label><input type="checkbox" data-array="documents" value="Estate or body corporate rules"> Rules</label>
+              <label><input type="checkbox" data-array="documents" value="Compliance certificates"> Certificates</label>
+            </fieldset>
+            <fieldset class="checks"><legend>Media</legend>
+              <label><input type="checkbox" data-array="media" value="Professional photos"> Photos</label>
+              <label><input type="checkbox" data-array="media" value="Video"> Video</label>
+              <label><input type="checkbox" data-array="media" value="Floor plan"> Floor plan</label>
+              <label><input type="checkbox" data-array="media" value="Drone"> Drone</label>
+              <label><input type="checkbox" data-array="media" value="Virtual tour"> Virtual tour</label>
+            </fieldset>
+          </article>
+          <article class="card form-card span-2">
+            <h3>Seller instructions and brand details</h3>
+            <div class="field-grid">
+              <label>Practitioner name<input data-field="agentName" type="text" placeholder="Prepared by"></label>
+              <label>Practitioner contact details<input data-field="agentContact" type="text" placeholder="Phone / email"></label>
+            </div>
+            <label>Privacy restrictions, excluded features, showing times or preferred CTA<textarea data-field="restrictions" rows="3" placeholder="Record seller instructions relevant to public marketing."></textarea></label>
+            <label>Other facts still to verify<textarea data-field="unknownFacts" rows="3" placeholder="Use 'unknown - verify before publishing' where information has not been confirmed."></textarea></label>
+          </article>
+        </form>
+      </section>
+
+      <section class="view" data-view="verification">
+        <div class="section-header">
+          <div><span class="eyebrow blue">03 | VERIFICATION</span><h2>Verification dashboard</h2><p>Separate verified facts, missing items and claims that must not be published without evidence.</p></div>
+          <button class="btn btn-secondary" id="refreshVerificationBtn">Refresh dashboard</button>
+        </div>
+        <div class="content-grid verify-grid">
+          <article class="card">
+            <div class="card-head"><h3>Missing or incomplete facts</h3><span class="badge" id="missingCount">0 items</span></div>
+            <ul class="flag-list" id="missingFactsList"></ul>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>Risky claim checker</h3></div>
+            <p class="muted">Paste draft marketing wording below. The checker flags wording that requires proof or safer rewriting.</p>
+            <textarea id="claimText" rows="7" placeholder="Paste portal or social wording to screen before publication..."></textarea>
+            <button class="btn btn-primary" id="scanClaimsBtn">Scan claims</button>
+            <ul class="flag-list risk" id="claimResults"></ul>
+          </article>
+        </div>
+        <article class="card table-card">
+          <div class="card-head"><h3>Source register</h3><button class="btn btn-secondary" id="addSourceBtn">Add source row</button></div>
+          <div class="responsive-table">
+            <table>
+              <thead><tr><th>Claim or fact</th><th>Source / document</th><th>Access date</th><th>Status</th><th></th></tr></thead>
+              <tbody id="sourceRows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card table-card">
+          <div class="card-head"><h3>Final publish approval checklist</h3><span class="badge" id="checkCount">0 / 9 cleared</span></div>
+          <div class="checklist-grid" id="complianceChecklist"></div>
+        </article>
+      </section>
+
+      <section class="view" data-view="prompt">
+        <div class="section-header">
+          <div><span class="eyebrow blue">04 | PROMPT STUDIO</span><h2>Campaign output generator</h2><p>Generate a source-controlled prompt from the listing fact pack, then copy it into ChatGPT or run it through the optional Netlify AI function.</p></div>
+        </div>
+        <div class="prompt-toolbar card">
+          <label>Output required<select id="promptType">
+            <option value="master">Full strategy and launch plan</option>
+            <option value="portal">Portal listing copy</option>
+            <option value="social">Social and 14-day launch calendar</option>
+            <option value="farming">Neighbourhood farming plan</option>
+            <option value="objections">Buyer objections and enquiry conversion</option>
+            <option value="seller">Seller reporting</option>
+            <option value="presentation">Listing presentation add-on</option>
+          </select></label>
+          <button class="btn btn-primary" id="buildPromptBtn">Build prompt</button>
+          <button class="btn btn-secondary" id="copyPromptBtn">Copy prompt</button>
+          <button class="btn btn-secondary" id="downloadPromptBtn">Download TXT</button>
+          <button class="btn btn-accent" id="generateAiBtn">Generate with AI</button>
+        </div>
+        <div class="content-grid prompt-grid">
+          <article class="card">
+            <div class="card-head"><h3>Generated instruction</h3><span class="badge">Copy-ready</span></div>
+            <textarea class="output-area" id="promptOutput" rows="26" spellcheck="false"></textarea>
+          </article>
+          <article class="card output-card">
+            <div class="card-head"><h3>AI output</h3><button class="text-button" id="copyAiOutputBtn">Copy result</button></div>
+            <div class="notice" id="aiSetupNotice">Optional AI mode requires a Netlify environment variable for the OpenAI API key and model. The prompt builder works immediately without it.</div>
+            <pre id="aiOutput">No AI output generated yet.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="launch">
+        <div class="section-header">
+          <div><span class="eyebrow blue">05 | LAUNCH PLAN</span><h2>Fourteen-day listing launch calendar</h2><p>Schedule and track each campaign phase from preparation to seller review.</p></div>
+          <button class="btn btn-secondary" id="resetTasksBtn">Reset task completion</button>
+        </div>
+        <article class="card table-card">
+          <div class="responsive-table">
+            <table class="launch-table">
+              <thead><tr><th>Done</th><th>Date</th><th>Phase</th><th>Action</th><th>Evidence / notes</th></tr></thead>
+              <tbody id="launchRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" data-view="report">
+        <div class="section-header">
+          <div><span class="eyebrow blue">06 | REPORTING</span><h2>Leads and seller feedback report</h2><p>Record activity and produce a weekly seller-facing progress summary without manufacturing performance figures.</p></div>
+        </div>
+        <article class="card form-card">
+          <div class="card-head"><h3>Weekly reporting metrics</h3><button class="btn btn-primary" id="buildReportBtn">Build seller report</button></div>
+          <div class="field-grid four">
+            <label>Week ending<input data-metric="weekEnding" type="date"></label>
+            <label>Portal enquiries<input data-metric="portalEnquiries" type="number" min="0"></label>
+            <label>Social enquiries<input data-metric="socialEnquiries" type="number" min="0"></label>
+            <label>Qualified enquiries<input data-metric="qualifiedEnquiries" type="number" min="0"></label>
+            <label>Viewings<input data-metric="viewings" type="number" min="0"></label>
+            <label>Offers<input data-metric="offers" type="number" min="0"></label>
+            <label class="span-2">Actions completed<textarea data-metric="actions" rows="2" placeholder="Portals, posts, direct activity, viewings..."></textarea></label>
+            <label class="span-2">Buyer feedback themes<textarea data-metric="feedback" rows="2" placeholder="Positive observations and concerns..."></textarea></label>
+            <label class="span-2">Market observations<textarea data-metric="market" rows="2" placeholder="Comparable activity or pricing evidence observed..."></textarea></label>
+            <label class="span-2">Recommended next actions / approval required<textarea data-metric="nextActions" rows="2"></textarea></label>
+          </div>
+        </article>
+        <article class="card table-card">
+          <div class="card-head"><h3>Lead follow-up log</h3><div class="button-row compact"><button class="btn btn-secondary" id="addLeadBtn">Add lead</button><button class="btn btn-secondary" id="exportLeadsBtn">Export CSV</button></div></div>
+          <div class="responsive-table">
+            <table><thead><tr><th>Date</th><th>Name</th><th>Source</th><th>Next action</th><th>Consent / opt-out note</th><th></th></tr></thead><tbody id="leadRows"></tbody></table>
+          </div>
+        </article>
+        <article class="card report-preview">
+          <div class="card-head"><h3>Seller report preview</h3><div class="button-row compact"><button class="btn btn-secondary" id="copyReportBtn">Copy</button><button class="btn btn-secondary" id="printReportBtn">Print / PDF</button></div></div>
+          <pre id="reportOutput">Complete weekly metrics and select “Build seller report”.</pre>
+        </article>
+      </section>
+
+      <section class="view" data-view="sources">
+        <div class="section-header">
+          <div><span class="eyebrow blue">07 | SOURCES & CONTROLS</span><h2>Official reference sources</h2><p>Use the latest official source before relying on a compliance requirement, rate or local factual claim in active marketing.</p></div>
+        </div>
+        <div class="source-cards">
+          <a class="source-card" href="https://www.gov.za/sites/default/files/gcis_document/201910/42746gon1295.pdf" target="_blank" rel="noopener"><span>[1]</span><strong>Property Practitioners Act 22 of 2019</strong><small>Mandatory disclosure form, regulated conduct and FFC requirements.</small></a>
+          <a class="source-card" href="https://inforegulator.org.za/guidance-notes/" target="_blank" rel="noopener"><span>[2]</span><strong>Information Regulator: Direct Marketing Guidance</strong><small>POPIA direct marketing and unsolicited electronic communications.</small></a>
+          <a class="source-card" href="https://www.statssa.gov.za/?p=18967" target="_blank" rel="noopener"><span>[3]</span><strong>Statistics South Africa</strong><small>Census data and ward-level small-area population estimates.</small></a>
+          <a class="source-card" href="https://www.sars.gov.za/tax-rates/transfer-duty/" target="_blank" rel="noopener"><span>[4]</span><strong>SARS Transfer Duty</strong><small>Current transfer duty rates and related guidance.</small></a>
+        </div>
+        <article class="card disclosure">
+          <h3>Internal draft footer</h3>
+          <p>DRAFT FOR VERIFICATION. All property facts, monthly costs, location references, school or travel statements, marketing claims, compliance requirements and calls to action must be checked and approved before publication. Do not circulate externally until the verification checklist is complete.</p>
+        </article>
+        <article class="card">
+          <h3>Data-handling control</h3>
+          <p>This browser tool stores draft project data locally on the device in use. Only send fact-pack content to an AI endpoint after confirming it is permitted for marketing use. Do not enter private identity records, banking information, signatures or confidential correspondence.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-card">
+      <h2 id="confirmTitle">Reset project?</h2>
+      <p>This clears all locally saved listing data, sources, task progress and lead records in this browser.</p>
+      <div class="button-row"><button class="btn btn-danger" id="confirmResetBtn">Clear project</button><button class="btn btn-secondary" id="cancelResetBtn">Cancel</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
